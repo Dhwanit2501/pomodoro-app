@@ -2,6 +2,15 @@
 
 A 400 x 240 monochrome timer with procedural sand, dune completion artwork, focus/rest cycles, session dots, persistence, optional chime and motion-reactive breaks. Requires a compatible Lapis device, not a desktop GUI.
 
+## Features
+
+- **Focus timer:** falling sand animates while you work and freezes when paused.
+- **Interactive breaks:** the screen becomes a sandbox. Tilt your Lapis to move the sand while the break timer runs, on supported firmware with motion input.
+- **Focus and rest cycles:** choose a focus duration, then take a 5-minute break or a 15-minute break after every fourth focus session.
+- **Session tracking:** dots show completed focus sessions. Resetting the timer does not clear them.
+- **Completion screen:** dune artwork marks the end of a session, with an optional chime.
+- **Saved state:** timer and session state persist locally.
+
 ## Offline previews
 
 Synthetic states rendered from source, not device screenshots. Focus and break examples are paused. No hardware was used.
@@ -40,7 +49,18 @@ fallback can produce a different sand pattern. No hardware or services are used.
 
 ## Controls
 
-Turn the USB knob or swipe to select duration while ready. Press to start/pause/resume, double-tap to reset timer, triple-tap to clear session dots. Four knob clicks close the window. Fingerprint long-press depends on firmware. Physical Home/Up/Down buttons are not claimed.
+Use the **fingerprint sensor** for these gestures. No knob is required.
+
+| Control | Action |
+| --- | --- |
+| Swipe up/down | Increase/decrease the focus duration while ready |
+| Tap once | Start, pause, or resume the timer |
+| Double-tap | Reset the timer without clearing completed session dots |
+| Triple-tap | Clear the completed session dots |
+| Long-press | Open or close the app window on supported firmware |
+| Tilt your Lapis during a running break | Move the sand around the sandbox |
+
+Duration changes are ignored during a session. Long-press availability depends on firmware. The app does not claim the physical Home/Up/Down buttons.
 
 Focus presets: 1, 5, 10, 15, 30, 45, 60, 90 and 120 minutes. Breaks last 5 minutes, or 15 after every fourth focus. Focus completion starts a break after 5 seconds by default; starting another focus is deliberate.
 
@@ -58,7 +78,7 @@ The build compiles native C to the library name used by the loader and generates
 
 ## User service
 
-Runtime needs device-provided lapis_sdk (checked availability: 0.3.5), dbus-fast (4.0.4), Lapis daemon and D-Bus permissions. Optional audio needs aplay and a supported Denali speaker. Knob input needs existing device read permissions. The installer does not change permissions.
+Runtime needs device-provided lapis_sdk (checked availability: 0.3.5), dbus-fast (4.0.4), Lapis daemon and D-Bus permissions. Optional audio needs aplay and a supported Denali speaker. The installer does not change permissions.
 
 Use a supported device Python environment or set PYTHONPATH to its SDK, dbus-fast and Pillow site-packages directories. Do not copy Nix store paths from other machines. Keep the checkout in its final location before generating the unit.
 
