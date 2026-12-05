@@ -12,6 +12,32 @@ Synthetic states rendered from source, not device screenshots. Focus and break e
 | Break (paused) | Complete |
 | ![Break](docs/pomodoro-break.png) | ![Complete](docs/pomodoro-complete.png) |
 
+## Running sand demos
+
+During an active focus timer, grains fall continuously from the countdown digits
+onto the growing sand landscape. Pausing freezes the particle animation.
+During a running break, **tilt your Lapis** to move the sand around the sandbox;
+the optional IMU reader supplies gravity to the cellular sand simulation while
+the countdown continues. Without IMU input, sand uses normal downward gravity.
+
+| Active focus: falling grains | Active break: scripted tilt |
+| --- | --- |
+| ![Running focus with falling sand, offline demo](docs/pomodoro-focus-falling-sand.gif) | ![Running break sandbox, offline scripted tilt demo](docs/pomodoro-break-scripted-tilt.gif) |
+
+These eight-second GIFs use the actual renderer and sand simulation with running
+synthetic timers. The break demo injects scripted gravity at the motion API's
+`sand_gravity` interface. These are offline demos, not physical captures or
+hardware verification; physical tilt direction and firmware remain unverified.
+Regenerate both with the build dependencies below:
+
+```sh
+python3 scripts/render-animations.py
+```
+
+The script seeds focus emission, advances physics at 60 Hz and exports at 20 fps.
+Build the native engine first for the illustrated result; the slower Python
+fallback can produce a different sand pattern. No hardware or services are used.
+
 ## Controls
 
 Turn the USB knob or swipe to select duration while ready. Press to start/pause/resume, double-tap to reset timer, triple-tap to clear session dots. Four knob clicks close the window. Fingerprint long-press depends on firmware. Physical Home/Up/Down buttons are not claimed.
@@ -54,6 +80,6 @@ State lives in `~/.local/state/lapis-pomodoro/`. Optional `pomodoro-settings.jso
 
 This follows working source named by the installed user unit, including Sediment UI and Dune Eclipse completion artwork. It is not the preserved stable ZIP. Inspection was read-only; the user manager was inaccessible, so active runtime identity was not confirmed.
 
-Six offline tests cover transitions, persistence recovery, duration bounds, nine rendered states and native sand conservation/erosion. No app launch, hardware, audio, motion, input or service installation was tested for publication. Audio was previously unresolved; firmware compatibility and physical behavior remain unverified.
+Offline tests cover running focus emission, pause stability, scripted break tilt, deterministic focus frames, transitions, persistence recovery, duration bounds, nine rendered states and native sand conservation/erosion. No app launch, hardware, audio, motion, input or service installation was tested for publication. Audio was previously unresolved; firmware compatibility and physical behavior remain unverified.
 
 See [credits and licensing status](ASSET_CREDITS.md). No license has been selected for original project code.
