@@ -29,23 +29,41 @@ During a running break, **tilt your Lapis** to move the sand around the sandbox;
 the optional IMU reader supplies gravity to the cellular sand simulation while
 the countdown continues. Without IMU input, sand uses normal downward gravity.
 
-| Active focus: falling grains | Active break: scripted tilt |
-| --- | --- |
-| ![Running focus with falling sand, offline demo](docs/pomodoro-focus-falling-sand.gif) | ![Running break sandbox, offline scripted tilt demo](docs/pomodoro-break-scripted-tilt.gif) |
+### Side-by-side tilt guide
 
-These eight-second GIFs use the actual renderer and sand simulation with running
-synthetic timers. The break demo injects scripted gravity at the motion API's
-`sand_gravity` interface. These are offline demos, not physical captures or
-hardware verification; physical tilt direction and firmware remain unverified.
-Regenerate both with the build dependencies below:
+![Illustrated Lapis tilts beside the actual sandbox: left, right, toward you, away, then level](docs/pomodoro-lapis-tilt-sandbox.gif)
+
+**24 seconds, scripted offline animation, 4x simulation speed.** The official
+Pamir product image keeps its original screen. Beside it, the enlarged native
+sandbox omits timer text so the pile is clear. A small, unmodified full break
+renderer shows the same simulation with its countdown intact.
+
+Lower left gathers sand left; lower right gathers it right. In this scripted
+screen-coordinate illustration, toward you means bottom, away means top, and
+returning to level restores bottom gravity. Device rotations and pitch are 2D
+approximations, not physical IMU axis or firmware verification. No hardware,
+services or app window are used. [Image provenance and rights](docs/media/MEDIA-CREDITS.md).
+
+Build the native engine, then regenerate:
 
 ```sh
-python3 scripts/render-animations.py
+bash scripts/build.sh
+python3 scripts/render-tilt-guide.py
 ```
 
-The script seeds focus emission, advances physics at 60 Hz and exports at 20 fps.
-Build the native engine first for the illustrated result; the slower Python
-fallback can produce a different sand pattern. No hardware or services are used.
+The script requires the native backend, warms up for two simulated seconds,
+steps physics at 60 Hz, and exports 288 frames at 12 fps. It asserts end-of-phase
+pile distributions and writes [validation measurements](docs/media/tilt-validation.json).
+The break timer runs and naturally erodes sand. The loop restarts the demo state.
+
+### Focus: falling grains
+
+![Running focus with falling sand, offline demo](docs/pomodoro-focus-falling-sand.gif)
+
+This eight-second example uses the actual renderer with a seeded synthetic
+running timer, 60 Hz updates and 20 fps export. Regenerate it and the compact
+legacy break demo with `python3 scripts/render-animations.py`.
+Build the native engine first; Python fallback patterns may differ.
 
 ## Controls
 

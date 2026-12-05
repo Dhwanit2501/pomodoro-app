@@ -1,0 +1,58 @@
+{
+  "seconds": 24,
+  "frames": 288,
+  "fps": 12,
+  "physics_hz": 60,
+  "playback_speed": 4,
+  "warmup_seconds": 2,
+  "phase_end_distributions": [
+    {
+      "phase": "LEVEL",
+      "count": 7320,
+      "cx": 0.5002,
+      "cy": 0.8336,
+      "left": 0.5001,
+      "top": 0.0
+    },
+    {
+      "phase": "LOWER LEFT EDGE",
+      "count": 6936,
+      "cx": 0.2608,
+      "cy": 0.7292,
+      "left": 0.8612,
+      "top": 0.1475
+    },
+    {
+      "phase": "LOWER RIGHT EDGE",
+      "count": 6552,
+      "cx": 0.7656,
+      "cy": 0.7157,
+      "left": 0.0882,
+      "top": 0.1694
+    },
+    {
+      "phase": "TILT TOWARD YOU",
+      "count": 6168,
+      "cx": 0.5001,
+      "cy": 0.8605,
+      "left": 0.5003,
+      "top": 0.0
+    },
+    {
+      "phase": "TILT AWAY FROM YOU",
+      "count": 5688,
+      "cx": 0.5006,
+      "cy": 0.1283,
+      "left": 0.4995,
+      "top": 1.0
+    },
+    {
+      "phase": "RETURN TO LEVEL",
+      "count": 5208,
+      "cx": 0.5,
+      "cy": 0.883,
+      "left": 0.5,
+      "top": 0.0
+    }
+  ]
+}
