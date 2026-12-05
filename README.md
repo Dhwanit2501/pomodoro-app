@@ -1,0 +1,59 @@
+# Sediment Pomodoro for Lapis
+
+A 400 x 240 monochrome timer with procedural sand, dune completion artwork, focus/rest cycles, session dots, persistence, optional chime and motion-reactive breaks. Requires a compatible Lapis device, not a desktop GUI.
+
+## Offline previews
+
+Synthetic states rendered from source, not device screenshots. Focus and break examples are paused. No hardware was used.
+
+| Ready | Focus (paused) |
+| --- | --- |
+| ![Ready](docs/pomodoro-ready.png) | ![Focus](docs/pomodoro-focus.png) |
+| Break (paused) | Complete |
+| ![Break](docs/pomodoro-break.png) | ![Complete](docs/pomodoro-complete.png) |
+
+## Controls
+
+Turn the USB knob or swipe to select duration while ready. Press to start/pause/resume, double-tap to reset timer, triple-tap to clear session dots. Four knob clicks close the window. Fingerprint long-press depends on firmware. Physical Home/Up/Down buttons are not claimed.
+
+Focus presets: 1, 5, 10, 15, 30, 45, 60, 90 and 120 minutes. Breaks last 5 minutes, or 15 after every fourth focus. Focus completion starts a break after 5 seconds by default; starting another focus is deliberate.
+
+## Build and offline tests
+
+Requires Linux, Python 3.13, a C99 compiler, Pillow and Liberation Sans Bold at `/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf`. Validation used Python 3.13.5 and Pillow 13.0.0. Dependencies and fonts are not bundled.
+
+```sh
+bash scripts/build.sh
+python3 -m unittest discover -s tests -v
+python3 scripts/render-previews.py
+```
+
+The build compiles native C to the library name used by the loader and generates a two-note WAV. Generated binaries/audio are not committed. Python sand is a slower fallback. This is a repeatable source build, not a pinned or bit-for-bit reproducible OS environment.
+
+## User service
+
+Runtime needs device-provided lapis_sdk (checked availability: 0.3.5), dbus-fast (4.0.4), Lapis daemon and D-Bus permissions. Optional audio needs aplay and a supported Denali speaker. Knob input needs existing device read permissions. The installer does not change permissions.
+
+Use a supported device Python environment or set PYTHONPATH to its SDK, dbus-fast and Pillow site-packages directories. Do not copy Nix store paths from other machines. Keep the checkout in its final location before generating the unit.
+
+```sh
+# Read-only dry run with dependency checks:
+python3 scripts/install-user-service.py
+# Explicit installation, refusing an existing unit:
+python3 scripts/install-user-service.py --install
+# Activation, performed by you when ready:
+systemctl --user daemon-reload
+systemctl --user enable --now lapis-pomodoro.service
+```
+
+The installer never starts, stops or enables services. It records the interpreter and PYTHONPATH; regenerate deliberately if those change. Logs go to the user journal. To uninstall later, explicitly disable/stop the service, remove its unit and reload the user manager.
+
+State lives in `~/.local/state/lapis-pomodoro/`. Optional `pomodoro-settings.json` beside source accepts boolean `chime`, `breathing_cue` and `auto_start_breaks` keys, all defaulting to true. Personal settings and state are excluded.
+
+## Source and limitations
+
+This follows working source named by the installed user unit, including Sediment UI and Dune Eclipse completion artwork. It is not the preserved stable ZIP. Inspection was read-only; the user manager was inaccessible, so active runtime identity was not confirmed.
+
+Six offline tests cover transitions, persistence recovery, duration bounds, nine rendered states and native sand conservation/erosion. No app launch, hardware, audio, motion, input or service installation was tested for publication. Audio was previously unresolved; firmware compatibility and physical behavior remain unverified.
+
+See [credits and licensing status](ASSET_CREDITS.md). No license has been selected for original project code.
